@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Vaidu! 🎂✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Background & Particle Canvases -->
+  <div id="starry-backdrop" class="starry-backdrop" aria-hidden="true">
+    <canvas id="starfield-canvas"></canvas>
+  </div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Audio Mute / Unmute Control -->
+  <button id="audio-toggle" class="audio-toggle" type="button" aria-label="Toggle music" title="Mute system audio">
+    <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <main id="app">
+    <!-- ==================== SCENE 1: BOW & ARROW HEART ==================== -->
+    <section id="scene-bow" class="scene active" aria-label="Intro bow and arrow">
+      <div class="bow-bg"></div>
+      <p class="bow-subtitle">a little something, for you</p>
+
+      <div class="heart-target-wrap" id="heart-target-wrap">
+        <div class="heart-glow"></div>
+        <svg id="target-heart" class="target-heart" viewBox="0 0 200 185" aria-hidden="true">
+          <defs>
+            <radialGradient id="heartMainGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ff9ec2" />
+              <stop offset="40%" stop-color="#f6538b" />
+              <stop offset="85%" stop-color="#dc2869" />
+              <stop offset="100%" stop-color="#a8134a" />
+            </radialGradient>
+            <radialGradient id="heartSpecGrad" cx="30%" cy="25%" r="35%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.85)" />
+              <stop offset="60%" stop-color="rgba(255,255,255,0.18)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+            </radialGradient>
+          </defs>
+          <path d="M100 172 C95 168 15 118 15 60 C15 26 42 8 68 8 C84 8 95 17 100 28 C105 17 116 8 132 8 C158 8 185 26 185 60 C185 118 105 168 100 172 Z" fill="url(#heartMainGrad)" />
+          <path d="M100 172 C95 168 15 118 15 60 C15 26 42 8 68 8 C84 8 95 17 100 28 C105 17 116 8 132 8 C158 8 185 26 185 60 C185 118 105 168 100 172 Z" fill="url(#heartSpecGrad)" />
+          <ellipse cx="55" cy="42" rx="14" ry="8" transform="rotate(-32 55 42)" fill="rgba(255,255,255,0.68)" />
+          <circle cx="42" cy="56" r="4.5" fill="rgba(255,255,255,0.55)" />
+        </svg>
+      </div>
+
+      <!-- Expanding Pink Circle Transition -->
+      <div id="pink-transition-circle" class="pink-transition-circle" aria-hidden="true"></div>
+
+      <!-- Interactive Bow & Arrow -->
+      <div id="bow-rig" class="bow-rig" role="button" tabindex="0" aria-label="Pull and release the bow to shoot the heart">
+        <svg id="bow-svg" class="bow-svg" viewBox="-40 -40 240 240">
+          <!-- Bow String -->
+          <path id="bow-string" d="M 38 18 L 78 78 L 138 118" fill="none" stroke="#8a6c5a" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Wooden Bow Arc -->
+          <path id="bow-wood" d="M 38 18 Q 112 24 138 118" fill="none" stroke="#5e3722" stroke-width="7.5" stroke-linecap="round" />
+          <path id="bow-wood-highlight" d="M 41 21 Q 110 27 135 115" fill="none" stroke="#8c5638" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+          <!-- Bow Grip -->
+          <path d="M 88 46 Q 97 53 103 62" fill="none" stroke="#3a1f12" stroke-width="9" stroke-linecap="round" />
+          <!-- Arrow Group -->
+          <g id="bow-arrow">
+            <!-- Arrow Shaft -->
+            <line x1="56" y1="100" x2="118" y2="38" stroke="#c89d66" stroke-width="3.6" stroke-linecap="round" />
+            <!-- Arrow Fletching (Feathers) -->
+            <polygon points="56,100 44,96 52,88" fill="#f7c844" />
+            <polygon points="56,100 60,112 68,104" fill="#f7c844" />
+            <polygon points="61,95 50,91 57,84" fill="#f59e0b" />
+            <polygon points="61,95 65,106 72,99" fill="#f59e0b" />
+            <!-- Heart Arrowhead -->
+            <path d="M 124 32 L 110 35 L 116 40 L 121 46 Z" fill="#f43f7d" />
+            <circle cx="117" cy="39" r="3" fill="#ff9cc2" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Flying Arrow Overlay -->
+      <svg id="flying-arrow" class="flying-arrow hidden" viewBox="0 0 80 80" aria-hidden="true">
+        <line x1="12" y1="68" x2="64" y2="16" stroke="#c89d66" stroke-width="4" stroke-linecap="round" />
+        <polygon points="12,68 2,64 10,56" fill="#f7c844" />
+        <polygon points="12,68 16,78 24,70" fill="#f7c844" />
+        <path d="M 70 10 L 54 14 L 61 19 L 66 26 Z" fill="#f43f7d" />
+      </svg>
+
+      <p id="pull-hint" class="pull-hint">PULL &amp; RELEASE</p>
+    </section>
+
+    <!-- ==================== SCENE 2: MAKE A WISH BANNER ==================== -->
+    <section id="scene-banner" class="scene" aria-label="Birthday banner">
+      <div class="banner-letterbox">
+        <div class="banner-card">
+          <div class="banner-grid"></div>
+          <p class="banner-top">make a wish...</p>
+          <h1 class="banner-title">
+            <span class="banner-word word-happy">Happy</span>
+            <span class="banner-word word-birthday">Birthday</span>
+          </h1>
+          <p class="banner-bottom">to someone worth celebrating</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 3: HEART BLOSSOM TREE ==================== -->
+    <section id="scene-tree" class="scene" aria-label="Heart blossom tree">
+      <div class="tree-bg"></div>
+      <canvas id="floating-hearts-bg" aria-hidden="true"></canvas>
+
+      <div class="tree-layout">
+        <div class="tree-text-card">
+          <p class="tree-eyebrow">it's officially your day</p>
+          <h2 class="tree-heading">
+            <span class="tree-line line-1">Happy</span>
+            <span class="tree-line line-2">Birthday,</span>
+            <span class="tree-line line-3">Vaidu</span>
+          </h2>
+          <p class="tree-sub">and just like that, you're turning 18 ✨</p>
+        </div>
+
+        <div class="tree-canvas-wrap">
+          <canvas id="tree-canvas"></canvas>
+        </div>
+      </div>
+
+      <p id="tree-continue-hint" class="tap-continue">Tap anywhere to continue</p>
+    </section>
+
+    <!-- ==================== SCENE 4: CAKE BAKING ==================== -->
+    <section id="scene-cake" class="scene" aria-label="Birthday cake">
+      <div class="scene-inner cake-inner">
+        <h2 class="scene-title">First things first 🎂</h2>
+
+        <div class="cake-stage" id="cake-stage">
+          <div class="candle-wrap" id="cake-candle">
+            <div class="candle-glow"></div>
+            <div class="flame" id="candle-flame">
+              <div class="flame-outer"></div>
+              <div class="flame-inner"></div>
+            </div>
+            <div class="candle-wick"></div>
+            <div class="candle-body"></div>
+          </div>
+
+          <div class="cake-assembly" id="cake-assembly">
+            <div class="cake-icing" id="cake-icing">
+              <div class="icing-top"></div>
+              <div class="icing-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="cake-layer layer-3" id="cake-layer-3"></div>
+            <div class="cake-layer layer-2" id="cake-layer-2"></div>
+            <div class="cake-layer layer-1" id="cake-layer-1"></div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <p id="cake-baking-text" class="cake-baking-text">Baking something sweet...</p>
+
+        <div id="cake-wish-block" class="cake-wish-block">
+          <p class="cake-wish-title">Happy Birthday, Vaidu!</p>
+          <p class="cake-wish-sub">Make a wish 🕯️</p>
+        </div>
+
+        <p id="cake-continue-hint" class="tap-continue light">Tap anywhere to continue</p>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 5: POP THE BALLOONS ==================== -->
+    <section id="scene-balloons" class="scene" aria-label="Pop the balloons">
+      <div class="scene-inner balloons-inner">
+        <h2 class="scene-title">Pop the balloons 🎈</h2>
+        <p class="scene-subtitle">5 balloons. Each one holds a reason you're loved. Pop them all 🎈</p>
+
+        <div id="balloons-stage" class="balloons-stage">
+          <!-- 5 Balloons injected / managed by JS for precise layout & pop coordinates -->
+        </div>
+
+        <div id="reasons-list" class="reasons-list" aria-live="polite"></div>
+
+        <div id="balloons-done" class="balloons-done">
+          <p class="more-reasons">...and a thousand more reasons 💛</p>
+          <button id="balloons-next-btn" class="cta-pill" type="button">Keep going 💛</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 6: MEMORY LANE POLAROID CAROUSEL ==================== -->
+    <section id="scene-memories" class="scene" aria-label="A walk down memory lane">
+      <div class="scene-inner memories-inner">
+        <h2 class="scene-title">A walk down memory lane</h2>
+        <p class="scene-subtitle">swipe through 📸</p>
+
+        <div class="carousel-wrapper">
+          <div class="fairy-wire" aria-hidden="true"></div>
+          <div id="polaroid-track" class="polaroid-track" role="region" aria-label="Photo memories">
+            <!-- Polaroid cards built via JS using 1.jpg, 2.jpg, 3.jpg, 4.jpg -->
+          </div>
+        </div>
+
+        <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Photo pagination"></div>
+
+        <button id="memories-next-btn" class="cta-pill" type="button">Keep going</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 7: ENVELOPE & LETTER ==================== -->
+    <section id="scene-letter" class="scene" aria-label="Birthday letter">
+      <div class="scene-inner letter-inner">
+        <div id="envelope-header" class="envelope-header">
+          <h2 class="scene-title">One last thing, Vaidu...</h2>
+          <p class="scene-subtitle">You already know me sakshi wrote you a letter.</p>
+        </div>
+
+        <!-- Closed / Opening Envelope -->
+        <div id="envelope-stage" class="envelope-stage">
+          <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Tap to open your letter">
+            <div class="env-back"></div>
+            <div class="env-paper-peek">
+              <div class="peek-cake">🎂</div>
+              <div class="peek-lines">
+                <span></span><span></span>
+              </div>
+              <div class="peek-confetti">🎉✨💐</div>
+            </div>
+            <div class="env-flap-left"></div>
+            <div class="env-flap-right"></div>
+            <div class="env-flap-bottom"></div>
+            <div class="env-flap-top"></div>
+            <div class="env-seal">
+              <span>V</span>
+            </div>
+          </div>
+          <p id="envelope-hint" class="envelope-hint">
+            <span class="pointing-hand">👆</span>
+            <span>Tap to open your letter</span>
+          </p>
+        </div>
+
+        <!-- Open Ruled Letter Card -->
+        <div id="letter-card-wrap" class="letter-card-wrap">
+          <div class="letter-paper" id="letter-paper">
+            <div class="letter-lines-bg" aria-hidden="true"></div>
+            <div id="letter-content" class="letter-content"></div>
+            <div id="letter-signature" class="letter-signature">
+              <p>Your forever bestie,</p>
+              <p>— You already know me sakshi 💛</p>
+            </div>
+            <button id="letter-scroll-badge" class="letter-scroll-badge" type="button" aria-label="Scroll letter">😊</button>
+          </div>
+          <button id="letter-next-btn" class="cta-pill letter-next-btn" type="button">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 8: KITTENS SURPRISE DOOR ==================== -->
+    <section id="scene-kittens" class="scene" aria-label="Birthday kittens surprise">
+      <div class="scene-inner kittens-inner">
+        <div class="kittens-card-container">
+          <!-- Top Hanging Balloons -->
+          <div class="card-top-balloons" aria-hidden="true">
+            <div class="mini-balloon b-pink"><span></span></div>
+            <div class="mini-balloon b-gold"><span></span></div>
+            <div class="mini-balloon b-purple"><span></span></div>
+            <div class="mini-balloon b-teal"><span></span></div>
+          </div>
+
+          <!-- Bunting Garland -->
+          <div class="bunting-garland" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Polaroid Video Card -->
+          <div class="kittens-frame">
+            <div class="kittens-stage" id="kittens-stage">
+              <img id="door-closed-img" class="kitten-scene-img active" src="assets/door-closed.jpg" alt="Tiny wooden door with a hand knocking" />
+              <img id="kittens-party-img" class="kitten-scene-img" src="assets/kittens-party.jpg" alt="Adorable kittens singing Happy Birthday" />
+              <div id="knock-ripple" class="knock-ripple"></div>
+              <div id="song-lyrics-pill" class="song-lyrics-pill">Happy Birthday to you 🎶</div>
+            </div>
+          </div>
+
+          <!-- Corner Accent Balloons -->
+          <div class="corner-balloon left" aria-hidden="true"></div>
+          <div class="corner-balloon right" aria-hidden="true"></div>
+        </div>
+
+        <button id="kittens-skip-btn" class="skip-link" type="button">Skip &gt;</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 9: GRAND FINALE ==================== -->
+    <section id="scene-finale" class="scene" aria-label="Happy Birthday finale">
+      <div class="scene-inner finale-inner">
+        <h2 class="finale-heading">
+          <span class="finale-upper">HAPPY BIRTHDAY</span>
+          <span class="finale-name">Vaidu!</span>
+        </h2>
+
+        <div class="finale-cat-wrap">
+          <div class="finale-cat-glow"></div>
+          <img src="assets/cat-tulips.jpg" alt="Cute kitten wearing red cap holding pink tulips" class="finale-cat-img" />
+        </div>
+
+        <p class="finale-credit">Made specially for you — You already know me sakshi 💛</p>
+
+        <div class="finale-actions">
+          <button id="replay-btn" class="cta-pill" type="button">Replay surprise ✨</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
